@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camilo Borda | Baterista &amp; Percusionista</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-emerald-500 selection:text-zinc-950">
+
+  <!-- Navegación Sticky -->
+  <nav class="border-b border-zinc-800/80 bg-zinc-950/90 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#inicio" id="nav-brand" class="text-lg font-bold tracking-wider uppercase text-white">Camilo Borda</a>
+      <div class="flex items-center gap-5 sm:gap-7 text-sm font-medium text-zinc-300">
+        <a href="#videos" class="hover:text-white transition">Videos</a>
+        <a href="#fotos" class="hover:text-white transition">Fotos</a>
+        <a href="#gear" class="hover:text-white transition">Gear</a>
+        <a href="#contacto" class="hover:text-emerald-400 transition">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="inicio" class="max-w-5xl mx-auto px-6 py-12">
+
+    <!-- Alerta de Error / Configuración -->
+    <div id="error-box" class="hidden mb-8 p-4 rounded-xl bg-amber-950/40 border border-amber-800/70 text-amber-200 text-sm"></div>
+
+    <!-- Hero / Bio -->
+    <header class="mb-16 border-b border-zinc-800 pb-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div class="max-w-2xl">
+          <span id="estado-badge" class="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full mb-4">
+            Cargando perfil...
+          </span>
+          <h1 id="hero-nombre" class="text-4xl sm:text-5xl font-bold tracking-tight text-white">Camilo Borda</h1>
+          <p id="hero-subtitulo" class="text-emerald-400 font-medium text-lg mt-2">Baterista · Percusionista · Ingeniero en Sonido</p>
+          <p id="hero-bio" class="text-zinc-300 mt-4 text-base leading-relaxed">
+            Baterista y percusionista radicado en Santiago con experiencia en rock progresivo, fusión, funk y sesiones de estudio.
+          </p>
+          <p id="hero-estilos" class="text-xs font-medium uppercase tracking-wider text-zinc-400 mt-4"></p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a id="btn-whatsapp-hero" href="#contacto" target="_blank" rel="noopener"
+               class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition">
+              Contactar / Sesiones
+            </a>
+            <a href="#videos"
+               class="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-sm font-semibold transition">
+              Ver Videos
+            </a>
+          </div>
+        </div>
+
+        <!-- Foto principal opcional desde sección 'bio' o primera foto -->
+        <div id="hero-photo-wrapper" class="hidden md:block w-64 h-64 shrink-0 rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900">
+          <img id="hero-photo" src="" alt="Foto principal" class="w-full h-full object-cover" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Sección Videos (YouTube Embeds con Facade ligero) -->
+    <section id="videos" class="mb-16 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
+        <div>
+          <h2 class="text-2xl font-semibold text-white">Videos &amp; Sesiones</h2>
+          <p class="text-sm text-zinc-400 mt-1">Tomas en estudio, presentaciones en vivo y drum cams.</p>
+        </div>
+        <div id="video-filters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="grid-videos" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- Sección Fotos (Carpeta img/ en repo) -->
+    <section id="fotos" class="mb-16 scroll-mt-24">
+      <div class="mb-6">
+        <h2 class="text-2xl font-semibold text-white">Galería</h2>
+        <p class="text-sm text-zinc-400 mt-1">Registro en estudio y escenario.</p>
+      </div>
+
+      <div id="grid-fotos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Sección Gear -->
+    <section id="gear" class="mb-16 scroll-mt-24">
+      <div class="mb-6">
+        <h2 class="text-2xl font-semibold text-white">Equipamiento &amp; Setup</h2>
+        <p class="text-sm text-zinc-400 mt-1">Instrumentos y microfonía disponible para sesiones.</p>
+      </div>
+
+      <div id="grid-gear" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto" class="border-t border-zinc-800 pt-12 scroll-mt-24">
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Booking &amp; Grabación Remota</span>
+          <h2 class="text-2xl font-bold text-white mt-1">¿Necesitas baterías para tu proyecto o fecha en vivo?</h2>
+          <p id="contacto-ubicacion" class="text-zinc-400 text-sm mt-2">Santiago, Chile · Grabación multipista disponible desde Casavia Estudio.</p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a id="link-whatsapp" href="#" target="_blank" rel="noopener"
+             class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition">
+            WhatsApp
+          </a>
+          <a id="link-email" href="#"
+             class="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-semibold transition">
+            Email
+          </a>
+          <a id="link-youtube" href="#" target="_blank" rel="noopener"
+             class="hidden px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-sm font-semibold transition">
+            YouTube
+          </a>
+          <a id="link-instagram" href="#" target="_blank" rel="noopener"
+             class="hidden px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-sm font-semibold transition">
+            Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal para Fotos -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="cerrarLightbox()">
+    <div class="max-w-4xl w-full relative" onclick="event.stopPropagation()">
+      <button onclick="cerrarLightbox()" class="absolute -top-10 right-0 text-zinc-300 hover:text-white text-sm font-semibold px-3 py-1">
+        Cerrar ✕
+      </button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-xl border border-zinc-800 bg-zinc-950" />
+      <p id="lightbox-caption" class="text-zinc-300 text-sm mt-3 text-center"></p>
+    </div>
+  </div>
+
+  <script>
+    // Reemplazar con la URL de implementación de tu Google Apps Script
+    const API_URL = 'PEGAR_AQUI_TU_URL_DE_APPS_SCRIPT';
+
+    let allVideos = [];
+    let currentFilter = 'Todos';
+
+    function extractYouTubeId(input) {
+      if (!input) return '';
+      const str = String(input).trim();
+      const match = str.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : str;
+    }
+
+    function playVideo(container, videoId, title) {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+      iframe.title = title || 'YouTube video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'w-full h-full border-0';
+      container.innerHTML = '';
+      container.appendChild(iframe);
+    }
+
+    function renderVideos(videos) {
+      const grid = document.getElementById('grid-videos');
+      const filtered = currentFilter === 'Todos'
+        ? videos
+        : videos.filter(v => String(v.Categoria || '').trim() === currentFilter);
+
+      if (!filtered.length) {
+        grid.innerHTML = '<p class="text-zinc-400 text-sm col-span-full">No hay videos disponibles en esta categoría.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(v => {
+        const ytId = extractYouTubeId(v.Youtube_ID);
+        const isFeatured = String(v.Destacado).toUpperCase() === 'TRUE';
+        const thumbUrl = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+
+        return `
+          <article class="bg-zinc-900 border ${isFeatured ? 'border-emerald-500/40' : 'border-zinc-800'} rounded-xl overflow-hidden flex flex-col">
+            <div class="relative aspect-video bg-zinc-950 cursor-pointer group overflow-hidden"
+                 onclick="playVideo(this, '${ytId}', '${String(v.Titulo || '').replace(/'/g, "\'")}')">
+              <img src="${thumbUrl}" alt="${v.Titulo || 'Video'}" loading="lazy"
+                   class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition flex items-center justify-center">
+                <div class="w-14 h-14 rounded-full bg-emerald-600/95 group-hover:bg-emerald-500 flex items-center justify-center shadow-lg transition">
+                  <svg class="w-6 h-6 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+              ${isFeatured ? '<span class="absolute top-3 left-3 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider bg-zinc-950/85 text-emerald-400 border border-emerald-500/30 rounded-full">Destacado</span>' : ''}
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">${v.Categoria || 'Video'}</span>
+                <h3 class="text-lg font-semibold text-white mt-1">${v.Titulo || ''}</h3>
+                <p class="text-zinc-300 text-sm mt-2 leading-relaxed">${v.Descripcion || ''}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderVideoFilters(videos) {
+      const filterContainer = document.getElementById('video-filters');
+      const categories = ['Todos', ...new Set(videos.map(v => String(v.Categoria || '').trim()).filter(Boolean))];
+      if (categories.length <= 2) {
+        filterContainer.innerHTML = '';
+        return;
+      }
+      filterContainer.innerHTML = categories.map(cat => `
+        <button onclick="setVideoFilter('${cat}')"
+                class="px-3 py-1 rounded-lg text-xs font-semibold transition ${
+                  currentFilter === cat
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
+                }">
+          ${cat}
+        </button>
+      `).join('');
+    }
+
+    function setVideoFilter(cat) {
+      currentFilter = cat;
+      renderVideoFilters(allVideos);
+      renderVideos(allVideos);
+    }
+
+    function abrirLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function cerrarLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.getElementById('lightbox-img').src = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') cerrarLightbox();
+    });
+
+    function renderFotos(fotos) {
+      const grid = document.getElementById('grid-fotos');
+      const bioPhoto = fotos.find(f => String(f.Seccion || '').toLowerCase() === 'bio');
+      if (bioPhoto && bioPhoto.Archivo_URL) {
+        const wrapper = document.getElementById('hero-photo-wrapper');
+        const img = document.getElementById('hero-photo');
+        img.src = bioPhoto.Archivo_URL;
+        img.alt = bioPhoto.Alt || 'Foto de perfil';
+        wrapper.classList.remove('hidden');
+      }
+
+      const galleryPhotos = fotos.filter(f => String(f.Seccion || '').toLowerCase() !== 'bio');
+      if (!galleryPhotos.length) {
+        grid.innerHTML = '<p class="text-zinc-400 text-sm col-span-full">Agrega tus fotos en la carpeta <code class="text-zinc-200">img/</code> y regístralas en la pestaña Fotos.</p>';
+        return;
+      }
+
+      grid.innerHTML = galleryPhotos.map(f => {
+        const url = f.Archivo_URL || '';
+        const alt = f.Alt || f.Caption || 'Foto de batería';
+        const caption = f.Caption || '';
+        return `
+          <figure class="group relative aspect-[4/3] bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden cursor-pointer"
+                  onclick="abrirLightbox('${url.replace(/'/g, "\'")}', '${caption.replace(/'/g, "\'")}')">
+            <img src="${url}" alt="${alt}" loading="lazy"
+                 onerror="this.parentElement.classList.add('border-dashed'); this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%2318181b%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%2371717a%22 font-family=%22sans-serif%22 font-size=%2213%22 text-anchor=%22middle%22>${encodeURIComponent(url)}</text></svg>';"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            ${caption ? `
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 pt-8 text-xs text-zinc-200 opacity-95">
+                ${caption}
+              </figcaption>
+            ` : ''}
+          </figure>
+        `;
+      }).join('');
+    }
+
+    function renderGear(gearList) {
+      const grid = document.getElementById('grid-gear');
+      grid.innerHTML = gearList.map(g => `
+        <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-xl p-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">${g.Categoria || ''}</span>
+          <h3 class="text-lg font-semibold text-white mt-1">${g.Item || ''}</h3>
+          <p class="text-zinc-300 text-sm mt-2 leading-relaxed">${g.Detalle || ''}</p>
+        </div>
+      `).join('');
+    }
+
+    async function cargarPortafolio() {
+      const errorBox = document.getElementById('error-box');
+
+      if (!API_URL || API_URL.includes('PEGAR_AQUI')) {
+        document.getElementById('estado-badge').textContent = 'Modo Vista Previa (Falta API_URL)';
+        errorBox.classList.remove('hidden');
+        errorBox.innerHTML = '<strong>Configuración pendiente:</strong> Publica el <code>Code.gs</code> en tu Google Sheet y pega la URL del Web App en <code>API_URL</code> dentro de <code>index.html</code>.';
+        return;
+      }
+
+      try {
+        const res = await fetch(API_URL, { redirect: 'follow' });
+        const data = await res.json();
+
+        const p = data.perfil || {};
+        if (p.nombre) {
+          document.getElementById('nav-brand').textContent = p.nombre;
+          document.getElementById('hero-nombre').textContent = p.nombre;
+          document.title = `${p.nombre} | Baterista`;
+        }
+        if (p.subtitulo) document.getElementById('hero-subtitulo').textContent = p.subtitulo;
+        if (p.estado_disponibilidad) document.getElementById('estado-badge').textContent = p.estado_disponibilidad;
+        if (p.bio_corta) document.getElementById('hero-bio').textContent = p.bio_corta;
+        if (p.estilos) document.getElementById('hero-estilos').textContent = p.estilos;
+        if (p.ubicacion) {
+          document.getElementById('contacto-ubicacion').textContent = `${p.ubicacion} · Grabación multipista disponible desde Casavia Estudio.`;
+        }
+
+        const waNumber = String(p.whatsapp || '56992218032').replace(/\D/g, '');
+        const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent('Hola Camilo, te escribo desde tu portafolio de baterista.')}`;
+        document.getElementById('btn-whatsapp-hero').href = waUrl;
+        document.getElementById('link-whatsapp').href = waUrl;
+
+        if (p.email) {
+          document.getElementById('link-email').href = `mailto:${p.email}`;
+        }
+        if (p.youtube && p.youtube !== 'https://youtube.com/') {
+          const ytLink = document.getElementById('link-youtube');
+          ytLink.href = p.youtube;
+          ytLink.classList.remove('hidden');
+        }
+        if (p.instagram && p.instagram !== 'https://instagram.com/') {
+          const igLink = document.getElementById('link-instagram');
+          igLink.href = p.instagram;
+          igLink.classList.remove('hidden');
+        }
+
+        allVideos = data.videos || [];
+        renderVideoFilters(allVideos);
+        renderVideos(allVideos);
+        renderFotos(data.fotos || []);
+        renderGear(data.gear || []);
+
+      } catch (err) {
+        document.getElementById('estado-badge').textContent = 'Error de conexión';
+        errorBox.classList.remove('hidden');
+        errorBox.innerHTML = `<strong>Detalle del error:</strong> ${err.message}`;
+      }
+    }
+
+    cargarPortafolio();
+  </script>
+</body>
+</html>
